@@ -73,7 +73,7 @@ $('nav').innerHTML=Object.entries(tabs).filter(([k])=>!VIEW||k!=='sozlama').map(
 const m=$('main');
 if(tab==='home')m.innerHTML=home();
 else if(VIEW){m.innerHTML='<div id="list"></div>';list()}
-else if(tab==='sozlama')m.innerHTML=`<form class="c" id="set"><label>Yuk nomlari (har qatorda bittadan)<textarea name="products" rows="10">${esc(cfg.products.join('\n'))}</textarea></label><button class="go">Saqlash</button><p id="msg"></p></form>`;
+else if(tab==='sozlama')m.innerHTML=`<form class="c" id="set"><label>Yuk nomlari (har qatorda bittadan)<textarea name="products" rows="10">${esc(cfg.products.join('\n'))}</textarea></label><button class="go">Saqlash</button><p id="msg"></p></form><div class="c"><h2>Sayt havolasi</h2><input id="url" readonly style="width:100%" value="https://neftbaza021-lab.github.io/neft/"><p><button class="go" id="copy">Nusxalash</button></p></div>`;
 else{const r=D[tab].find(x=>x.id===edit)||{};
 m.innerHTML=(tab==='zametka'?`<div class="c"><h2>Oylik hisobot</h2><label>Oy<input type="month" id="month" value="${month}"></label><button class="go" id="pdf">PDF yuklab olish</button><p id="pmsg"></p></div>`:'')+`<form class="c" id="f"><h2>${M[tab][0]}: ${edit?'tahrirlash':'yangi'}</h2>${M[tab][1].map(f=>field(f,r[f[0]])).join('')}<button class="go">Saqlash</button> ${edit?'<button type="button" id="cancel">Bekor qilish</button>':''}<p id="msg" class="bad"></p></form><div id="list"></div>`;list()}}
 function list(){$('#list').innerHTML=[...D[tab]].sort((a,b)=>b.ts-a.ts).map(r=>card(tab,r)).join('')||'<p>Hali yozuv yo‘q.</p>'}
