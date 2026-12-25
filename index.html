@@ -141,6 +141,18 @@ $('#close').onclick=()=>$('#lock').hidden=true;
 $('#enter').onclick=async()=>{try{await auth.signInWithEmailAndPassword($('#em').value.trim(),$('#pw').value)}catch{$('#lmsg').textContent='Email yoki parol noto‘g‘ri.'}};
 setTimeout(()=>{if($('#login').hidden)$('#lock').hidden=true},1500);
 </script>
+<script>
+function yashir() {
+  const chiqqan = [...document.querySelectorAll('button')]
+    .some(b => b.textContent.trim() === 'Kirish' && b.offsetParent);
+  document.querySelectorAll('body *:not(script)').forEach(el => {
+    if (el.children.length === 0 && el.textContent.includes('qilmadi. Internet'))
+      el.style.display = chiqqan ? 'none' : '';
+  });
+}
+new MutationObserver(yashir).observe(document.body, {childList: true, subtree: true, characterData: true});
+yashir();
+</script>
 </body>
 </html>
 
